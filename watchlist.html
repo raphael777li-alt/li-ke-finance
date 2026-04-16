@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L&K Finance | Watchlist</title>
+    <meta
+      name="description"
+      content="L&K Finance watchlist tracker with spreadsheet-driven metrics and dip visuals."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="watchlist">
+    <div class="page-shell">
+      <header class="site-header">
+        <nav class="topbar">
+          <a class="brand" href="index.html">
+            <span class="brand-mark">LK</span>
+            <span class="brand-copy">
+              <strong>L&K Finance</strong>
+              <span>Research and market coverage</span>
+            </span>
+          </a>
+          <div class="topbar-actions">
+            <a href="index.html">Home</a>
+            <a class="is-active" href="watchlist.html">Watchlist</a>
+            <a href="research.html">Stock Picks</a>
+            <a href="calendar.html">Calendar</a>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+              Light Mode
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <main class="page-content">
+        <section class="section-heading">
+          <div>
+            <p class="eyebrow">Watchlist</p>
+            <h2>Tracker</h2>
+          </div>
+        </section>
+
+        <section class="watchlist-page-card">
+          <div class="watchlist-page-head">
+            <div class="watchlist-page-stat">
+              <span class="metric-label">Rows</span>
+              <strong id="watchlist-count">0</strong>
+            </div>
+            <div class="watchlist-page-stat">
+              <label class="metric-label" for="watchlist-sort">Sort</label>
+              <select id="watchlist-sort" class="watchlist-sort">
+                <option value="dip-desc">Highest Dip %</option>
+                <option value="increase-desc">Highest 1Y Increase %</option>
+                <option value="change-desc">Best Day %</option>
+                <option value="change-asc">Worst Day %</option>
+                <option value="price-desc">Highest Price</option>
+                <option value="pe-asc">Lowest P/E</option>
+                <option value="beta-desc">Highest Beta</option>
+                <option value="ticker-asc">Ticker A-Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="watchlist-page-grid" id="watchlist-page-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="watchlist-item-template">
+      <article class="watchlist-tracker-item">
+        <div class="watchlist-row">
+          <div class="watchlist-symbol-cell">
+            <span class="ticker watchlist-ticker"></span>
+            <strong class="change-value change-pill"></strong>
+          </div>
+          <h3 class="watchlist-name"></h3>
+          <div class="watchlist-price-cell">
+            <span class="watchlist-price-label">Price</span>
+            <strong class="watchlist-price"></strong>
+          </div>
+          <div class="metric-block metric-block-inline">
+            <span class="metric-label">Dip %</span>
+            <strong class="metric-value dip-value"></strong>
+            <div class="metric-bar"><span class="metric-fill dip-fill"></span></div>
+          </div>
+          <div class="metric-block metric-block-inline">
+            <span class="metric-label">% vs 1Y Avg</span>
+            <strong class="metric-value avg-value"></strong>
+            <div class="metric-bar metric-bar-centered">
+              <span class="metric-midline"></span>
+              <span class="metric-fill avg-fill"></span>
+            </div>
+          </div>
+          <div class="tracker-stats tracker-stats-inline">
+            <span class="tracker-stat">P/E: <strong class="pe-value"></strong></span>
+            <span class="tracker-stat">Beta: <strong class="beta-value"></strong></span>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

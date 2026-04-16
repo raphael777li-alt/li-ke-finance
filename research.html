@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L&K Finance | Stock Picks</title>
+    <meta
+      name="description"
+      content="L&K Finance stock picks page with today's featured pick and archive."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="research">
+    <div class="page-shell">
+      <header class="site-header">
+        <nav class="topbar">
+          <a class="brand" href="index.html">
+            <span class="brand-mark">LK</span>
+            <span class="brand-copy">
+              <strong>L&K Finance</strong>
+              <span>Research and market coverage</span>
+            </span>
+          </a>
+          <div class="topbar-actions">
+            <a href="index.html">Home</a>
+            <a href="watchlist.html">Watchlist</a>
+            <a class="is-active" href="research.html">Stock Picks</a>
+            <a href="calendar.html">Calendar</a>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+              Light Mode
+            </button>
+          </div>
+        </nav>
+
+      </header>
+
+      <main class="page-content">
+        <section class="section-heading">
+          <div>
+            <p class="eyebrow">Today’s Stock Pick</p>
+            <h2>Current feature</h2>
+          </div>
+        </section>
+
+        <section class="feature-card" id="research-featured-pick"></section>
+
+        <section class="section-heading archive-heading">
+          <div>
+            <p class="eyebrow">Archive</p>
+            <h2>Prior stock picks</h2>
+          </div>
+        </section>
+
+        <section class="archive-grid" id="archive-grid"></section>
+      </main>
+    </div>
+
+    <template id="featured-pick-template">
+      <article class="feature-card-inner">
+        <a class="card-link-overlay note-link" href="#" aria-label="Open stock pick note"></a>
+        <div class="feature-meta">
+          <span class="ticker"></span>
+          <span class="sentiment"></span>
+        </div>
+        <h3 class="company-name"></h3>
+        <p class="feature-summary"></p>
+        <dl class="research-facts">
+          <div>
+            <dt>Focus</dt>
+            <dd class="focus"></dd>
+          </div>
+          <div>
+            <dt>Catalyst</dt>
+            <dd class="catalyst"></dd>
+          </div>
+          <div>
+            <dt>Risk</dt>
+            <dd class="risk"></dd>
+          </div>
+        </dl>
+      </article>
+    </template>
+
+    <template id="archive-card-template">
+      <article class="research-card archive-card">
+        <a class="card-link-overlay note-link" href="#" aria-label="Open stock pick note"></a>
+        <div class="card-topline">
+          <span class="ticker"></span>
+          <span class="archive-date"></span>
+        </div>
+        <h3 class="company-name"></h3>
+        <p class="research-summary"></p>
+        <a class="text-link archive-note-link" href="#">View note</a>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

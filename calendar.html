@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L&K Finance | Calendar</title>
+    <meta
+      name="description"
+      content="L&K Finance calendar page with macro events, earnings releases, and watchlist events."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="calendar">
+    <div class="page-shell">
+      <header class="site-header">
+        <nav class="topbar">
+          <a class="brand" href="index.html">
+            <span class="brand-mark">LK</span>
+            <span class="brand-copy">
+              <strong>L&K Finance</strong>
+              <span>Research and market coverage</span>
+            </span>
+          </a>
+          <div class="topbar-actions">
+            <a href="index.html">Home</a>
+            <a href="watchlist.html">Watchlist</a>
+            <a href="research.html">Stock Picks</a>
+            <a class="is-active" href="calendar.html">Calendar</a>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+              Light Mode
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <main class="page-content">
+        <section class="section-heading">
+          <div>
+            <p class="eyebrow">Economic Calendar</p>
+            <h2>Events and releases</h2>
+          </div>
+        </section>
+
+        <div class="calendar-layout">
+          <div class="calendar-card full-calendar-card">
+            <div class="calendar-topbar">
+              <div class="calendar-month-nav">
+                <button class="month-nav-button" id="prev-month" type="button" aria-label="Previous month">
+                  <span aria-hidden="true">◀</span>
+                </button>
+                <div class="calendar-month-label" id="calendar-month-label"></div>
+                <button class="month-nav-button" id="next-month" type="button" aria-label="Next month">
+                  <span aria-hidden="true">▶</span>
+                </button>
+              </div>
+              <div class="calendar-toolbar">
+                <button class="filter-chip is-active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="macro">Macro</button>
+                <button class="filter-chip" data-filter="earnings">Earnings</button>
+              </div>
+            </div>
+
+            <div class="month-grid-labels">
+              <span>Sun</span>
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+            </div>
+            <div class="month-grid" id="month-grid"></div>
+          </div>
+
+          <aside class="calendar-sidebar">
+            <div class="calendar-card selected-day-card">
+              <div class="selected-day-header">
+                <p class="eyebrow">Selected Date</p>
+                <h2 id="selected-date-label"></h2>
+              </div>
+              <div class="calendar-list" id="selected-day-events"></div>
+            </div>
+
+            <details class="watchlist-card universe-card watchlist-disclosure" open>
+              <summary class="watchlist-summary">
+                <div class="selected-day-header">
+                  <p class="eyebrow">Calendar Watchlist</p>
+                  <h2>Names in this month</h2>
+                </div>
+                <span class="watchlist-toggle-label">Collapse</span>
+              </summary>
+              <div class="watchlist-chip-grid" id="watchlist-universe"></div>
+            </details>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <template id="calendar-item-template">
+      <article class="calendar-item">
+        <div class="calendar-time"></div>
+        <div class="calendar-content">
+          <div class="calendar-meta">
+            <span class="calendar-tag"></span>
+            <span class="calendar-impact"></span>
+          </div>
+          <h3 class="calendar-title"></h3>
+          <p class="calendar-description"></p>
+        </div>
+      </article>
+    </template>
+
+    <template id="calendar-day-template">
+      <button class="calendar-day" type="button">
+        <span class="calendar-day-number"></span>
+        <div class="calendar-day-markers"></div>
+      </button>
+    </template>
+
+    <template id="watchlist-chip-template">
+      <div class="watchlist-chip">
+        <span class="watchlist-chip-ticker"></span>
+        <span class="watchlist-chip-name"></span>
+        <span class="watchlist-chip-date"></span>
+      </div>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

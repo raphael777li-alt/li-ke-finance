@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L&K Finance | Home</title>
+    <meta
+      name="description"
+      content="L&K Finance home page with today's stock pick, key events, and watchlist."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="home">
+    <div class="page-shell">
+      <header class="site-header">
+        <nav class="topbar">
+          <a class="brand" href="index.html">
+            <span class="brand-mark">LK</span>
+            <span class="brand-copy">
+              <strong>L&K Finance</strong>
+              <span>Research and market coverage</span>
+            </span>
+          </a>
+          <div class="topbar-actions">
+            <a class="is-active" href="index.html">Home</a>
+            <a href="watchlist.html">Watchlist</a>
+            <a href="research.html">Stock Picks</a>
+            <a href="calendar.html">Calendar</a>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+              Light Mode
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <main class="page-content">
+        <section class="two-column-layout">
+          <div>
+            <section class="section-heading">
+              <div>
+                <p class="eyebrow">Key Events</p>
+                <h2>Today’s schedule</h2>
+              </div>
+            </section>
+            <div class="calendar-card">
+              <div class="calendar-list compact-list" id="home-events"></div>
+            </div>
+          </div>
+
+          <div>
+            <section class="section-heading">
+              <div>
+                <p class="eyebrow">Watchlist</p>
+                <h2>Names in focus</h2>
+              </div>
+            </section>
+            <div class="watchlist-card watchlist-card-preview" id="watchlist"></div>
+          </div>
+        </section>
+
+        <section class="section-heading">
+          <div>
+            <p class="eyebrow">Today’s Stock Pick</p>
+            <h2>Featured idea</h2>
+          </div>
+        </section>
+
+        <section class="feature-card" id="featured-pick"></section>
+      </main>
+    </div>
+
+    <template id="featured-pick-template">
+      <article class="feature-card-inner">
+        <div class="feature-meta">
+          <span class="ticker"></span>
+          <span class="sentiment"></span>
+        </div>
+        <h3 class="company-name"></h3>
+        <p class="feature-summary"></p>
+        <dl class="research-facts">
+          <div>
+            <dt>Focus</dt>
+            <dd class="focus"></dd>
+          </div>
+          <div>
+            <dt>Catalyst</dt>
+            <dd class="catalyst"></dd>
+          </div>
+          <div>
+            <dt>Risk</dt>
+            <dd class="risk"></dd>
+          </div>
+        </dl>
+        <a class="text-link" href="research.html">Open stock pick archive</a>
+      </article>
+    </template>
+
+    <template id="calendar-item-template">
+      <article class="calendar-item">
+        <div class="calendar-time"></div>
+        <div class="calendar-content">
+          <div class="calendar-meta">
+            <span class="calendar-tag"></span>
+            <span class="calendar-impact"></span>
+          </div>
+          <h3 class="calendar-title"></h3>
+          <p class="calendar-description"></p>
+        </div>
+      </article>
+    </template>
+
+    <template id="watchlist-item-template">
+      <article class="watchlist-tracker-item">
+        <div class="watchlist-row">
+          <div class="watchlist-symbol-cell">
+            <span class="ticker watchlist-ticker"></span>
+            <strong class="change-value change-pill"></strong>
+          </div>
+          <h3 class="watchlist-name"></h3>
+          <div class="watchlist-price-cell">
+            <span class="watchlist-price-label">Price</span>
+            <strong class="watchlist-price"></strong>
+          </div>
+          <div class="metric-block metric-block-inline">
+            <span class="metric-label">Dip %</span>
+            <strong class="metric-value dip-value"></strong>
+            <div class="metric-bar"><span class="metric-fill dip-fill"></span></div>
+          </div>
+          <div class="metric-block metric-block-inline">
+            <span class="metric-label">% vs 1Y Avg</span>
+            <strong class="metric-value avg-value"></strong>
+            <div class="metric-bar metric-bar-centered">
+              <span class="metric-midline"></span>
+              <span class="metric-fill avg-fill"></span>
+            </div>
+          </div>
+          <div class="tracker-stats tracker-stats-inline">
+            <span class="tracker-stat">P/E: <strong class="pe-value"></strong></span>
+            <span class="tracker-stat">Beta: <strong class="beta-value"></strong></span>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
